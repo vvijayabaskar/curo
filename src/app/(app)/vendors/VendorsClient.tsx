@@ -1,6 +1,7 @@
 'use client';
 
 import { useState } from 'react';
+import Link from 'next/link';
 import { ArrowRight, Search, ChevronDown, ChevronUp } from 'lucide-react';
 import { vendors, type Vendor, type VendorStatus } from '@/lib/mockData';
 
@@ -155,12 +156,12 @@ export default function VendorsClient() {
               </div>
             </div>
             <div className="flex gap-2">
-              <a href={`/vendors/${v.id}`} className="flex-1 text-center text-xs border border-slate-700 rounded-lg py-2 text-slate-300 hover:text-white hover:border-slate-600 transition-colors">
+              <Link href={`/vendors/${v.id}`} className="flex-1 text-center text-xs border border-slate-700 rounded-lg py-2 text-slate-300 hover:text-white hover:border-slate-600 transition-colors">
                 Details
-              </a>
-              <a href={`/negotiate/${v.id}`} className="flex-1 text-center text-xs bg-emerald-600 rounded-lg py-2 text-white font-medium hover:bg-emerald-500 transition-colors">
+              </Link>
+              <Link href={`/negotiate/${v.id}`} className="flex-1 text-center text-xs bg-emerald-600 rounded-lg py-2 text-white font-medium hover:bg-emerald-500 transition-colors">
                 Negotiate →
-              </a>
+              </Link>
             </div>
           </div>
         ))}
@@ -241,13 +242,13 @@ export default function VendorsClient() {
                   </td>
                   <td className="px-6 py-4 text-right">
                     <div className="flex items-center justify-end gap-3">
-                      <a href={`/vendors/${vendor.id}`} className="text-xs text-slate-400 hover:text-white transition-colors">
+                      <Link href={`/vendors/${vendor.id}`} className="text-xs text-slate-400 hover:text-white transition-colors">
                         Details
-                      </a>
+                      </Link>
                       {vendor.potential_savings > 0 && (
-                        <a href={`/negotiate/${vendor.id}`} className="text-xs font-medium text-emerald-400 hover:text-emerald-300 flex items-center gap-0.5 transition-colors">
+                        <Link href={`/negotiate/${vendor.id}`} className="text-xs font-medium text-emerald-400 hover:text-emerald-300 flex items-center gap-0.5 transition-colors">
                           Negotiate →
-                        </a>
+                        </Link>
                       )}
                     </div>
                   </td>

@@ -1,6 +1,7 @@
 'use client';
 
 import { useState } from 'react';
+import Link from 'next/link';
 import { Zap, Shield, ArrowRight, Check, Building2, CreditCard, Upload } from 'lucide-react';
 
 type Step = 1 | 2 | 3 | 4;
@@ -247,12 +248,12 @@ export default function OnboardingPage() {
             <p className="text-slate-500 text-xs mb-8">
               Your analysis is ready. Start with the biggest wins first.
             </p>
-            <a
+            <Link
               href="/dashboard"
               className="flex items-center justify-center gap-2 px-6 py-3 bg-emerald-600 hover:bg-emerald-500 text-white font-semibold rounded-xl transition-all text-sm hover:shadow-lg hover:shadow-emerald-500/20"
             >
               Go to Dashboard <ArrowRight className="w-4 h-4" />
-            </a>
+            </Link>
           </div>
         )}
       </div>

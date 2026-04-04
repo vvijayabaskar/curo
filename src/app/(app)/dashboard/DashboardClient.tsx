@@ -1,5 +1,6 @@
 'use client';
 
+import Link from 'next/link';
 import {
   ArrowRight,
   Building2,
@@ -38,9 +39,9 @@ export default function DashboardClient() {
         <span className="text-amber-200 font-medium">{urgentIn28.length} contract{urgentIn28.length !== 1 ? 's' : ''} auto-renew within 28 days</span>
         <span className="text-amber-400/70 mx-1">·</span>
         <span className="text-amber-400/80">Act now to negotiate better terms before the window closes.</span>
-        <a href="/vendors" className="ml-auto text-amber-400 hover:text-amber-300 font-medium flex items-center gap-1 whitespace-nowrap">
+        <Link href="/vendors" className="ml-auto text-amber-400 hover:text-amber-300 font-medium flex items-center gap-1 whitespace-nowrap">
           View Renewals <ArrowRight className="w-3.5 h-3.5" />
-        </a>
+        </Link>
       </div>
       )}
 
@@ -84,9 +85,9 @@ export default function DashboardClient() {
             ))}
           </div>
 
-          <a href="/vendors" className="flex items-center gap-2 self-start lg:self-center px-6 py-3 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-white font-semibold text-sm transition-all hover:shadow-lg hover:shadow-emerald-500/25 whitespace-nowrap">
+          <Link href="/vendors" className="flex items-center gap-2 self-start lg:self-center px-6 py-3 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-white font-semibold text-sm transition-all hover:shadow-lg hover:shadow-emerald-500/25 whitespace-nowrap">
             See Top Overpays <ArrowRight className="w-4 h-4" />
-          </a>
+          </Link>
         </div>
       </div>
 
@@ -138,9 +139,9 @@ export default function DashboardClient() {
                   <p className="text-xs text-slate-500">Overpaying by</p>
                   <p className="text-red-400 font-bold text-base">${v.potential_savings.toLocaleString()}</p>
                 </div>
-                <a href={`/negotiate/${v.id}`} className="text-xs font-medium text-emerald-400 hover:text-emerald-300 flex items-center gap-1 transition-colors">
+                <Link href={`/negotiate/${v.id}`} className="text-xs font-medium text-emerald-400 hover:text-emerald-300 flex items-center gap-1 transition-colors">
                   Negotiate <ArrowRight className="w-3 h-3" />
-                </a>
+                </Link>
               </div>
             </div>
           ))}
@@ -154,9 +155,9 @@ export default function DashboardClient() {
             <h2 className="text-white font-semibold">Where Your Money Is Going</h2>
             <p className="text-slate-500 text-xs mt-0.5">Sorted by overpayment opportunity</p>
           </div>
-          <a href="/vendors" className="text-xs text-emerald-400 hover:text-emerald-300 flex items-center gap-1 font-medium">
+          <Link href="/vendors" className="text-xs text-emerald-400 hover:text-emerald-300 flex items-center gap-1 font-medium">
             View all {totalVendorCount} vendors <ArrowRight className="w-3 h-3" />
-          </a>
+          </Link>
         </div>
         <div className="overflow-x-auto">
           <table className="w-full text-sm">
@@ -194,12 +195,12 @@ export default function DashboardClient() {
                       <StatusBadge status={vendor.status} />
                     </td>
                     <td className="px-6 py-4 text-right">
-                      <a
+                      <Link
                         href={`/negotiate/${vendor.id}`}
                         className="text-xs font-medium text-emerald-400 hover:text-emerald-300 transition-colors whitespace-nowrap"
                       >
                         Negotiate →
-                      </a>
+                      </Link>
                     </td>
                   </tr>
                 ))}
