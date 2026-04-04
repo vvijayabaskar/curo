@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useEffect } from 'react';
+import { useState } from 'react';
 import { useParams } from 'next/navigation';
 import Link from 'next/link';
 import {
@@ -10,6 +10,7 @@ import {
   Copy,
   ArrowLeft,
   ArrowRight,
+  AlertCircle,
 } from 'lucide-react';
 import { vendors } from '@/lib/mockData';
 
@@ -20,26 +21,6 @@ const steps = [
   { id: 2, label: 'Generate Email' },
   { id: 3, label: 'Preview & Send' },
 ];
-
-function generateEmail(vendorName: string, annualSpend: number, potentialSavings: number, category: string): string {
-  return `Subject: Contract Renewal Discussion — ${vendorName}
-
-Hi [Account Manager],
-
-I hope this message finds you well. As we approach our contract renewal with ${vendorName}, I wanted to reach out to discuss our current pricing arrangement before the auto-renewal date.
-
-We've been a loyal ${vendorName} customer and continue to find tremendous value in the platform. However, in reviewing our SaaS spend, we've identified that our current annual contract of $${annualSpend.toLocaleString()} is above market benchmarks for comparable ${category} solutions.
-
-Based on our analysis of current market rates and conversations with industry peers, we believe a fair market price for our usage would be approximately $${(annualSpend - potentialSavings).toLocaleString()}/year — representing a reduction of $${potentialSavings.toLocaleString()}.
-
-I'd love to schedule a call this week to discuss options. We're committed to continuing our partnership with ${vendorName}, but need our vendors to remain competitive on pricing given current budget constraints.
-
-Could we connect for 30 minutes before [RENEWAL DATE]?
-
-Best regards,
-[Your Name]
-[Company Name]`;
-}
 
 export default function NegotiatePage() {
   const params = useParams();
@@ -52,17 +33,39 @@ export default function NegotiatePage() {
   const [emailContent, setEmailContent] = useState('');
   const [copied, setCopied] = useState(false);
   const [selectedStrategy, setSelectedStrategy] = useState<'competitive' | 'loyalty' | 'budget'>('competitive');
+  const [error, setError] = useState<string | null>(null);
 
-  const startGeneration = () => {
+  const startGeneration = async () => {
+    if (!vendor) return;
     setStep(2);
     setIsGenerating(true);
-    setTimeout(() => {
-      if (vendor) {
-        setEmailContent(generateEmail(vendor.vendor_name, vendor.annual_spend, vendor.potential_savings, vendor.category));
-      }
-      setIsGenerating(false);
+    setError(null);
+
+    try {
+      const res = await fetch('/api/generate-email', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          vendor_name: vendor.vendor_name,
+          annual_spend: vendor.annual_spend,
+          potential_savings: vendor.potential_savings,
+          category: vendor.category,
+          benchmark_price: vendor.benchmark_price,
+          strategy: selectedStrategy,
+        }),
+      });
+
+      if (!res.ok) throw new Error('Failed to generate email');
+
+      const data = await res.json();
+      setEmailContent(data.email);
       setStep(3);
-    }, 2500);
+    } catch (err) {
+      setError(err instanceof Error ? err.message : 'Something went wrong');
+      setStep(1);
+    } finally {
+      setIsGenerating(false);
+    }
   };
 
   const handleCopy = async () => {
@@ -137,6 +140,12 @@ export default function NegotiatePage() {
       {/* Step 1: Review Info */}
       {step === 1 && (
         <div className="animate-fade-in">
+          {error && (
+            <div className="mb-4 flex items-center gap-3 rounded-xl border border-red-700/50 bg-red-950/30 px-4 py-3 text-sm">
+              <AlertCircle className="w-4 h-4 text-red-400 flex-shrink-0" />
+              <span className="text-red-300">{error}</span>
+            </div>
+          )}
           <div className="rounded-xl bg-slate-900 border border-slate-800 p-6 mb-6">
             <h2 className="text-white font-semibold mb-4">Vendor Overview</h2>
             <div className="grid grid-cols-2 gap-4 mb-4">

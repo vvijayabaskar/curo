@@ -13,15 +13,6 @@ import {
   Cell,
 } from 'recharts';
 
-interface MonthlyDataPoint {
-  month: string;
-  CRM: number;
-  Marketing: number;
-  Engineering: number;
-  HR: number;
-  Other: number;
-}
-
 interface CategoryDataPoint {
   name: string;
   value: number;
@@ -29,7 +20,7 @@ interface CategoryDataPoint {
 }
 
 interface Props {
-  monthlyData: MonthlyDataPoint[];
+  monthlyData: Record<string, string | number>[];
   categoryData: CategoryDataPoint[];
 }
 

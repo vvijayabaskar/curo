@@ -1,3 +1,5 @@
+import { mockVendors, mockNegotiations, benchmarkData } from './mock-data';
+
 export type VendorStatus = 'overpaying' | 'optimized' | 'negotiating' | 'reviewing';
 
 export interface Vendor {
@@ -14,435 +16,136 @@ export interface Vendor {
   contract_term: string;
   notes?: string;
   spend_history: { month: string; amount: number }[];
+  negotiation_tips?: string;
 }
 
-export const vendors: Vendor[] = [
-  {
-    id: '1',
-    vendor_name: 'Salesforce',
-    category: 'CRM',
-    annual_spend: 84000,
-    benchmark_price: 62000,
-    potential_savings: 22000,
-    status: 'overpaying',
-    renewal_date: '2026-04-15',
-    daysToRenewal: 12,
-    users: 45,
-    contract_term: '12 months',
-    notes: 'Enterprise tier. Last negotiated 2 years ago. Market has shifted significantly.',
-    spend_history: [
-      { month: 'May', amount: 7000 }, { month: 'Jun', amount: 7000 },
-      { month: 'Jul', amount: 7000 }, { month: 'Aug', amount: 7000 },
-      { month: 'Sep', amount: 7000 }, { month: 'Oct', amount: 7000 },
-      { month: 'Nov', amount: 7000 }, { month: 'Dec', amount: 7000 },
-      { month: 'Jan', amount: 7000 }, { month: 'Feb', amount: 7000 },
-      { month: 'Mar', amount: 7000 }, { month: 'Apr', amount: 7000 },
-    ],
-  },
-  {
-    id: '2',
-    vendor_name: 'HubSpot',
-    category: 'Marketing',
-    annual_spend: 48000,
-    benchmark_price: 36000,
-    potential_savings: 12000,
-    status: 'overpaying',
-    renewal_date: '2026-04-28',
-    daysToRenewal: 25,
-    users: 30,
-    contract_term: '12 months',
-    notes: 'Marketing Hub Pro. Significant discount available for annual prepay.',
-    spend_history: [
-      { month: 'May', amount: 4000 }, { month: 'Jun', amount: 4000 },
-      { month: 'Jul', amount: 4000 }, { month: 'Aug', amount: 4000 },
-      { month: 'Sep', amount: 4000 }, { month: 'Oct', amount: 4000 },
-      { month: 'Nov', amount: 4000 }, { month: 'Dec', amount: 4000 },
-      { month: 'Jan', amount: 4000 }, { month: 'Feb', amount: 4000 },
-      { month: 'Mar', amount: 4000 }, { month: 'Apr', amount: 4000 },
-    ],
-  },
-  {
-    id: '3',
-    vendor_name: 'Zoom',
-    category: 'Communication',
-    annual_spend: 28800,
-    benchmark_price: 21600,
-    potential_savings: 7200,
-    status: 'overpaying',
-    renewal_date: '2026-04-21',
-    daysToRenewal: 18,
-    users: 150,
-    contract_term: '12 months',
-    notes: 'Business plan. Competitor pricing is significantly lower.',
-    spend_history: [
-      { month: 'May', amount: 2400 }, { month: 'Jun', amount: 2400 },
-      { month: 'Jul', amount: 2400 }, { month: 'Aug', amount: 2400 },
-      { month: 'Sep', amount: 2400 }, { month: 'Oct', amount: 2400 },
-      { month: 'Nov', amount: 2400 }, { month: 'Dec', amount: 2400 },
-      { month: 'Jan', amount: 2400 }, { month: 'Feb', amount: 2400 },
-      { month: 'Mar', amount: 2400 }, { month: 'Apr', amount: 2400 },
-    ],
-  },
-  {
-    id: '4',
-    vendor_name: 'Slack',
-    category: 'Communication',
-    annual_spend: 43200,
-    benchmark_price: 32400,
-    potential_savings: 10800,
-    status: 'negotiating',
-    renewal_date: '2026-05-10',
-    daysToRenewal: 37,
-    users: 120,
-    contract_term: '12 months',
-    notes: 'Pro plan. Active negotiation in progress.',
-    spend_history: [
-      { month: 'May', amount: 3600 }, { month: 'Jun', amount: 3600 },
-      { month: 'Jul', amount: 3600 }, { month: 'Aug', amount: 3600 },
-      { month: 'Sep', amount: 3600 }, { month: 'Oct', amount: 3600 },
-      { month: 'Nov', amount: 3600 }, { month: 'Dec', amount: 3600 },
-      { month: 'Jan', amount: 3600 }, { month: 'Feb', amount: 3600 },
-      { month: 'Mar', amount: 3600 }, { month: 'Apr', amount: 3600 },
-    ],
-  },
-  {
-    id: '5',
-    vendor_name: 'AWS',
-    category: 'Infrastructure',
-    annual_spend: 216000,
-    benchmark_price: 172800,
-    potential_savings: 43200,
-    status: 'overpaying',
-    renewal_date: '2026-06-01',
-    daysToRenewal: 59,
-    users: 0,
-    contract_term: '12 months',
-    notes: 'Cloud infrastructure. Significant savings via Reserved Instances.',
-    spend_history: [
-      { month: 'May', amount: 16000 }, { month: 'Jun', amount: 16500 },
-      { month: 'Jul', amount: 17000 }, { month: 'Aug', amount: 18000 },
-      { month: 'Sep', amount: 18500 }, { month: 'Oct', amount: 19000 },
-      { month: 'Nov', amount: 19500 }, { month: 'Dec', amount: 20000 },
-      { month: 'Jan', amount: 18000 }, { month: 'Feb', amount: 17000 },
-      { month: 'Mar', amount: 17500 }, { month: 'Apr', amount: 19000 },
-    ],
-  },
-  {
-    id: '6',
-    vendor_name: 'Zendesk',
-    category: 'Support',
-    annual_spend: 42000,
-    benchmark_price: 30000,
-    potential_savings: 12000,
-    status: 'negotiating',
-    renewal_date: '2026-06-15',
-    daysToRenewal: 73,
-    users: 15,
-    contract_term: '12 months',
-    notes: 'Suite Growth plan. In active negotiation.',
-    spend_history: [
-      { month: 'May', amount: 3500 }, { month: 'Jun', amount: 3500 },
-      { month: 'Jul', amount: 3500 }, { month: 'Aug', amount: 3500 },
-      { month: 'Sep', amount: 3500 }, { month: 'Oct', amount: 3500 },
-      { month: 'Nov', amount: 3500 }, { month: 'Dec', amount: 3500 },
-      { month: 'Jan', amount: 3500 }, { month: 'Feb', amount: 3500 },
-      { month: 'Mar', amount: 3500 }, { month: 'Apr', amount: 3500 },
-    ],
-  },
-  {
-    id: '7',
-    vendor_name: 'GitHub',
-    category: 'Engineering',
-    annual_spend: 24000,
-    benchmark_price: 24000,
-    potential_savings: 0,
-    status: 'optimized',
-    renewal_date: '2026-09-01',
-    daysToRenewal: 151,
-    users: 25,
-    contract_term: '12 months',
-    spend_history: [
-      { month: 'May', amount: 2000 }, { month: 'Jun', amount: 2000 },
-      { month: 'Jul', amount: 2000 }, { month: 'Aug', amount: 2000 },
-      { month: 'Sep', amount: 2000 }, { month: 'Oct', amount: 2000 },
-      { month: 'Nov', amount: 2000 }, { month: 'Dec', amount: 2000 },
-      { month: 'Jan', amount: 2000 }, { month: 'Feb', amount: 2000 },
-      { month: 'Mar', amount: 2000 }, { month: 'Apr', amount: 2000 },
-    ],
-  },
-  {
-    id: '8',
-    vendor_name: 'Figma',
-    category: 'Design',
-    annual_spend: 21600,
-    benchmark_price: 16800,
-    potential_savings: 4800,
-    status: 'overpaying',
-    renewal_date: '2026-08-15',
-    daysToRenewal: 134,
-    users: 12,
-    contract_term: '12 months',
-    spend_history: [
-      { month: 'May', amount: 1800 }, { month: 'Jun', amount: 1800 },
-      { month: 'Jul', amount: 1800 }, { month: 'Aug', amount: 1800 },
-      { month: 'Sep', amount: 1800 }, { month: 'Oct', amount: 1800 },
-      { month: 'Nov', amount: 1800 }, { month: 'Dec', amount: 1800 },
-      { month: 'Jan', amount: 1800 }, { month: 'Feb', amount: 1800 },
-      { month: 'Mar', amount: 1800 }, { month: 'Apr', amount: 1800 },
-    ],
-  },
-  {
-    id: '9',
-    vendor_name: 'Notion',
-    category: 'Productivity',
-    annual_spend: 14400,
-    benchmark_price: 14400,
-    potential_savings: 0,
-    status: 'optimized',
-    renewal_date: '2026-11-01',
-    daysToRenewal: 212,
-    users: 80,
-    contract_term: '12 months',
-    spend_history: [
-      { month: 'May', amount: 1200 }, { month: 'Jun', amount: 1200 },
-      { month: 'Jul', amount: 1200 }, { month: 'Aug', amount: 1200 },
-      { month: 'Sep', amount: 1200 }, { month: 'Oct', amount: 1200 },
-      { month: 'Nov', amount: 1200 }, { month: 'Dec', amount: 1200 },
-      { month: 'Jan', amount: 1200 }, { month: 'Feb', amount: 1200 },
-      { month: 'Mar', amount: 1200 }, { month: 'Apr', amount: 1200 },
-    ],
-  },
-  {
-    id: '10',
-    vendor_name: 'DataDog',
-    category: 'Engineering',
-    annual_spend: 72000,
-    benchmark_price: 54000,
-    potential_savings: 18000,
-    status: 'overpaying',
-    renewal_date: '2026-07-01',
-    daysToRenewal: 89,
-    users: 20,
-    contract_term: '12 months',
-    spend_history: [
-      { month: 'May', amount: 5500 }, { month: 'Jun', amount: 5800 },
-      { month: 'Jul', amount: 6000 }, { month: 'Aug', amount: 6200 },
-      { month: 'Sep', amount: 6000 }, { month: 'Oct', amount: 6000 },
-      { month: 'Nov', amount: 6000 }, { month: 'Dec', amount: 6200 },
-      { month: 'Jan', amount: 6000 }, { month: 'Feb', amount: 6100 },
-      { month: 'Mar', amount: 6100 }, { month: 'Apr', amount: 6100 },
-    ],
-  },
-  {
-    id: '11',
-    vendor_name: 'Jira',
-    category: 'Engineering',
-    annual_spend: 18000,
-    benchmark_price: 18000,
-    potential_savings: 0,
-    status: 'optimized',
-    renewal_date: '2026-10-01',
-    daysToRenewal: 181,
-    users: 35,
-    contract_term: '12 months',
-    spend_history: [
-      { month: 'May', amount: 1500 }, { month: 'Jun', amount: 1500 },
-      { month: 'Jul', amount: 1500 }, { month: 'Aug', amount: 1500 },
-      { month: 'Sep', amount: 1500 }, { month: 'Oct', amount: 1500 },
-      { month: 'Nov', amount: 1500 }, { month: 'Dec', amount: 1500 },
-      { month: 'Jan', amount: 1500 }, { month: 'Feb', amount: 1500 },
-      { month: 'Mar', amount: 1500 }, { month: 'Apr', amount: 1500 },
-    ],
-  },
-  {
-    id: '12',
-    vendor_name: 'Marketo',
-    category: 'Marketing',
-    annual_spend: 96000,
-    benchmark_price: 72000,
-    potential_savings: 24000,
-    status: 'overpaying',
-    renewal_date: '2026-07-15',
-    daysToRenewal: 103,
-    users: 8,
-    contract_term: '12 months',
-    spend_history: [
-      { month: 'May', amount: 8000 }, { month: 'Jun', amount: 8000 },
-      { month: 'Jul', amount: 8000 }, { month: 'Aug', amount: 8000 },
-      { month: 'Sep', amount: 8000 }, { month: 'Oct', amount: 8000 },
-      { month: 'Nov', amount: 8000 }, { month: 'Dec', amount: 8000 },
-      { month: 'Jan', amount: 8000 }, { month: 'Feb', amount: 8000 },
-      { month: 'Mar', amount: 8000 }, { month: 'Apr', amount: 8000 },
-    ],
-  },
-  {
-    id: '13',
-    vendor_name: 'Workday',
-    category: 'HR',
-    annual_spend: 60000,
-    benchmark_price: 48000,
-    potential_savings: 12000,
-    status: 'reviewing',
-    renewal_date: '2026-08-01',
-    daysToRenewal: 120,
-    users: 200,
-    contract_term: '24 months',
-    spend_history: [
-      { month: 'May', amount: 5000 }, { month: 'Jun', amount: 5000 },
-      { month: 'Jul', amount: 5000 }, { month: 'Aug', amount: 5000 },
-      { month: 'Sep', amount: 5000 }, { month: 'Oct', amount: 5000 },
-      { month: 'Nov', amount: 5000 }, { month: 'Dec', amount: 5000 },
-      { month: 'Jan', amount: 5000 }, { month: 'Feb', amount: 5000 },
-      { month: 'Mar', amount: 5000 }, { month: 'Apr', amount: 5000 },
-    ],
-  },
-  {
-    id: '14',
-    vendor_name: 'Okta',
-    category: 'Security',
-    annual_spend: 36000,
-    benchmark_price: 36000,
-    potential_savings: 0,
-    status: 'optimized',
-    renewal_date: '2026-12-01',
-    daysToRenewal: 242,
-    users: 200,
-    contract_term: '12 months',
-    spend_history: [
-      { month: 'May', amount: 3000 }, { month: 'Jun', amount: 3000 },
-      { month: 'Jul', amount: 3000 }, { month: 'Aug', amount: 3000 },
-      { month: 'Sep', amount: 3000 }, { month: 'Oct', amount: 3000 },
-      { month: 'Nov', amount: 3000 }, { month: 'Dec', amount: 3000 },
-      { month: 'Jan', amount: 3000 }, { month: 'Feb', amount: 3000 },
-      { month: 'Mar', amount: 3000 }, { month: 'Apr', amount: 3000 },
-    ],
-  },
-  {
-    id: '15',
-    vendor_name: 'Intercom',
-    category: 'Support',
-    annual_spend: 54000,
-    benchmark_price: 39600,
-    potential_savings: 14400,
-    status: 'overpaying',
-    renewal_date: '2026-09-15',
-    daysToRenewal: 165,
-    users: 10,
-    contract_term: '12 months',
-    spend_history: [
-      { month: 'May', amount: 4500 }, { month: 'Jun', amount: 4500 },
-      { month: 'Jul', amount: 4500 }, { month: 'Aug', amount: 4500 },
-      { month: 'Sep', amount: 4500 }, { month: 'Oct', amount: 4500 },
-      { month: 'Nov', amount: 4500 }, { month: 'Dec', amount: 4500 },
-      { month: 'Jan', amount: 4500 }, { month: 'Feb', amount: 4500 },
-      { month: 'Mar', amount: 4500 }, { month: 'Apr', amount: 4500 },
-    ],
-  },
-  {
-    id: '16',
-    vendor_name: 'Stripe',
-    category: 'Finance',
-    annual_spend: 48000,
-    benchmark_price: 44000,
-    potential_savings: 4000,
-    status: 'reviewing',
-    renewal_date: '2026-10-01',
-    daysToRenewal: 181,
-    users: 0,
-    contract_term: '12 months',
-    spend_history: [
-      { month: 'May', amount: 3800 }, { month: 'Jun', amount: 3900 },
-      { month: 'Jul', amount: 4000 }, { month: 'Aug', amount: 4100 },
-      { month: 'Sep', amount: 4000 }, { month: 'Oct', amount: 4100 },
-      { month: 'Nov', amount: 4200 }, { month: 'Dec', amount: 4100 },
-      { month: 'Jan', amount: 3900 }, { month: 'Feb', amount: 4000 },
-      { month: 'Mar', amount: 4000 }, { month: 'Apr', amount: 3900 },
-    ],
-  },
-  {
-    id: '17',
-    vendor_name: 'Twilio',
-    category: 'Communication',
-    annual_spend: 30000,
-    benchmark_price: 22500,
-    potential_savings: 7500,
-    status: 'overpaying',
-    renewal_date: '2026-11-15',
-    daysToRenewal: 226,
-    users: 0,
-    contract_term: '12 months',
-    spend_history: [
-      { month: 'May', amount: 2200 }, { month: 'Jun', amount: 2400 },
-      { month: 'Jul', amount: 2600 }, { month: 'Aug', amount: 2500 },
-      { month: 'Sep', amount: 2400 }, { month: 'Oct', amount: 2500 },
-      { month: 'Nov', amount: 2600 }, { month: 'Dec', amount: 2700 },
-      { month: 'Jan', amount: 2500 }, { month: 'Feb', amount: 2400 },
-      { month: 'Mar', amount: 2500 }, { month: 'Apr', amount: 2600 },
-    ],
-  },
-  {
-    id: '18',
-    vendor_name: 'Snowflake',
-    category: 'Engineering',
-    annual_spend: 120000,
-    benchmark_price: 90000,
-    potential_savings: 30000,
-    status: 'overpaying',
-    renewal_date: '2026-07-01',
-    daysToRenewal: 89,
-    users: 0,
-    contract_term: '12 months',
-    spend_history: [
-      { month: 'May', amount: 9000 }, { month: 'Jun', amount: 9500 },
-      { month: 'Jul', amount: 10000 }, { month: 'Aug', amount: 10500 },
-      { month: 'Sep', amount: 10000 }, { month: 'Oct', amount: 10500 },
-      { month: 'Nov', amount: 11000 }, { month: 'Dec', amount: 10000 },
-      { month: 'Jan', amount: 9500 }, { month: 'Feb', amount: 10000 },
-      { month: 'Mar', amount: 10000 }, { month: 'Apr', amount: 10000 },
-    ],
-  },
-];
+function getDaysToRenewal(dateStr: string | null): number {
+  if (!dateStr) return 999;
+  const now = new Date('2026-04-03');
+  const renewal = new Date(dateStr);
+  return Math.max(0, Math.ceil((renewal.getTime() - now.getTime()) / (1000 * 60 * 60 * 24)));
+}
 
-export const urgentVendors = vendors.filter(v => v.daysToRenewal <= 30).sort((a, b) => a.daysToRenewal - b.daysToRenewal);
+function getStatus(vendor: typeof mockVendors[0]): VendorStatus {
+  const neg = mockNegotiations.find(n => n.vendor_id === vendor.id);
+  if (neg?.status === 'won') return 'optimized';
+  if (neg?.status === 'sent') return 'negotiating';
+  if (neg?.status === 'pending') return 'reviewing';
+  if (vendor.potential_savings > 0) return 'overpaying';
+  return 'optimized';
+}
 
-export const monthlySpendData = [
-  { month: 'May', CRM: 15000, Marketing: 16000, Engineering: 32000, HR: 8000, Other: 14000 },
-  { month: 'Jun', CRM: 15000, Marketing: 16400, Engineering: 33300, HR: 8000, Other: 14900 },
-  { month: 'Jul', CRM: 15000, Marketing: 16000, Engineering: 35000, HR: 8000, Other: 14600 },
-  { month: 'Aug', CRM: 15000, Marketing: 16500, Engineering: 36200, HR: 8000, Other: 14600 },
-  { month: 'Sep', CRM: 15000, Marketing: 16000, Engineering: 35500, HR: 8000, Other: 15100 },
-  { month: 'Oct', CRM: 15000, Marketing: 16500, Engineering: 36500, HR: 8000, Other: 15200 },
-  { month: 'Nov', CRM: 15000, Marketing: 16000, Engineering: 37500, HR: 8000, Other: 15300 },
-  { month: 'Dec', CRM: 15000, Marketing: 16500, Engineering: 36200, HR: 8000, Other: 15800 },
-  { month: 'Jan', CRM: 15000, Marketing: 16000, Engineering: 35500, HR: 8000, Other: 14900 },
-  { month: 'Feb', CRM: 15000, Marketing: 16000, Engineering: 35600, HR: 8000, Other: 15000 },
-  { month: 'Mar', CRM: 15000, Marketing: 16000, Engineering: 36100, HR: 8000, Other: 15300 },
-  { month: 'Apr', CRM: 15000, Marketing: 16000, Engineering: 36100, HR: 8000, Other: 15500 },
-];
+function generateSpendHistory(annualSpend: number): { month: string; amount: number }[] {
+  const months = ['May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec', 'Jan', 'Feb', 'Mar', 'Apr'];
+  const monthly = annualSpend / 12;
+  return months.map(month => ({
+    month,
+    amount: Math.round(monthly + (monthly * 0.05 * (Math.random() - 0.5) * 2)),
+  }));
+}
 
-export const categorySpendData = [
-  { name: 'Engineering', value: 234000, fill: '#10b981' },
-  { name: 'Marketing', value: 144000, fill: '#3b82f6' },
-  { name: 'CRM', value: 84000, fill: '#8b5cf6' },
-  { name: 'Communication', value: 102000, fill: '#f59e0b' },
-  { name: 'Support', value: 96000, fill: '#ef4444' },
-  { name: 'HR', value: 60000, fill: '#ec4899' },
-  { name: 'Other', value: 177200, fill: '#64748b' },
-];
+// Approximate seat counts by category
+function estimateUsers(vendor: typeof mockVendors[0]): number {
+  const benchmark = benchmarkData.find(b => b.vendor_name === vendor.vendor_name);
+  if (!benchmark || benchmark.avg_price_per_seat === 0) return 0;
+  return Math.round(vendor.annual_spend / benchmark.avg_price_per_seat);
+}
+
+export const vendors: Vendor[] = mockVendors.map(v => {
+  const benchmark = benchmarkData.find(b => b.vendor_name === v.vendor_name);
+  return {
+    id: v.id,
+    vendor_name: v.vendor_name,
+    category: v.category,
+    annual_spend: v.annual_spend,
+    benchmark_price: v.benchmark_price,
+    potential_savings: v.potential_savings,
+    status: getStatus(v),
+    renewal_date: v.renewal_date ?? '2027-01-01',
+    daysToRenewal: getDaysToRenewal(v.renewal_date),
+    users: estimateUsers(v),
+    contract_term: '12 months',
+    notes: benchmark?.negotiation_tips,
+    spend_history: generateSpendHistory(v.annual_spend),
+    negotiation_tips: benchmark?.negotiation_tips,
+  };
+});
+
+export const urgentVendors = vendors
+  .filter(v => v.daysToRenewal <= 60 && v.potential_savings > 0)
+  .sort((a, b) => a.daysToRenewal - b.daysToRenewal);
+
+// Aggregate monthly spend by category
+const categories = [...new Set(vendors.map(v => v.category))];
+const months = ['May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec', 'Jan', 'Feb', 'Mar', 'Apr'];
+
+export const monthlySpendData = months.map(month => {
+  const row: Record<string, string | number> = { month };
+  const topCategories = ['CRM', 'Marketing', 'Engineering', 'HR', 'Communication'];
+  topCategories.forEach(cat => {
+    row[cat] = vendors
+      .filter(v => v.category === cat)
+      .reduce((sum, v) => {
+        const entry = v.spend_history.find(s => s.month === month);
+        return sum + (entry?.amount ?? 0);
+      }, 0);
+  });
+  // Everything else as "Other"
+  row['Other'] = vendors
+    .filter(v => !topCategories.includes(v.category))
+    .reduce((sum, v) => {
+      const entry = v.spend_history.find(s => s.month === month);
+      return sum + (entry?.amount ?? 0);
+    }, 0);
+  return row;
+});
+
+// Category spend for pie chart
+const categoryTotals: Record<string, number> = {};
+vendors.forEach(v => {
+  categoryTotals[v.category] = (categoryTotals[v.category] || 0) + v.annual_spend;
+});
+
+const CATEGORY_COLORS: Record<string, string> = {
+  CRM: '#8b5cf6',
+  Marketing: '#3b82f6',
+  Engineering: '#10b981',
+  Communication: '#f59e0b',
+  Support: '#ef4444',
+  HR: '#ec4899',
+  Productivity: '#06b6d4',
+  Design: '#a855f7',
+  Monitoring: '#14b8a6',
+  Data: '#f97316',
+};
+
+export const categorySpendData = Object.entries(categoryTotals)
+  .map(([name, value]) => ({
+    name,
+    value: Math.round(value),
+    fill: CATEGORY_COLORS[name] || '#64748b',
+  }))
+  .sort((a, b) => b.value - a.value);
 
 export const savingsHistory = [
   { month: 'Nov', captured: 0, identified: 280000 },
-  { month: 'Dec', captured: 12000, identified: 300000 },
-  { month: 'Jan', captured: 28000, identified: 315000 },
-  { month: 'Feb', captured: 45000, identified: 328000 },
-  { month: 'Mar', captured: 67000, identified: 340000 },
-  { month: 'Apr', captured: 89400, identified: 347200 },
+  { month: 'Dec', captured: 4000, identified: 300000 },
+  { month: 'Jan', captured: 8000, identified: 315000 },
+  { month: 'Feb', captured: 10000, identified: 328000 },
+  { month: 'Mar', captured: 12000, identified: 340000 },
+  { month: 'Apr', captured: 14000, identified: 347200 },
 ];
 
 export const negotiationHistory = [
-  { id: 'n1', vendor_name: 'Zendesk', date: '2026-03-15', savings_captured: 12000, status: 'completed' },
-  { id: 'n2', vendor_name: 'GitHub', date: '2026-02-20', savings_captured: 4800, status: 'completed' },
-  { id: 'n3', vendor_name: 'Figma', date: '2026-01-10', savings_captured: 3600, status: 'completed' },
-  { id: 'n4', vendor_name: 'DataDog', date: '2026-03-28', savings_captured: 0, status: 'in_progress' },
-  { id: 'n5', vendor_name: 'Slack', date: '2026-04-01', savings_captured: 0, status: 'in_progress' },
+  { id: 'n1', vendor_name: 'Zendesk', date: '2026-01-20', savings_captured: 14000, status: 'completed' as const },
+  { id: 'n2', vendor_name: 'Salesforce', date: '2026-03-15', savings_captured: 0, status: 'in_progress' as const },
+  { id: 'n3', vendor_name: 'Intercom', date: '2026-02-10', savings_captured: 0, status: 'in_progress' as const },
 ];
+
+// Summary stats
+export const totalIdentifiedSavings = vendors.reduce((sum, v) => sum + v.potential_savings, 0);
+export const totalCapturedSavings = mockNegotiations
+  .filter(n => n.status === 'won')
+  .reduce((sum, n) => sum + (n.savings_achieved || 0), 0);
+export const overpayingCount = vendors.filter(v => v.potential_savings > 0).length;
+export const totalVendorCount = vendors.length;

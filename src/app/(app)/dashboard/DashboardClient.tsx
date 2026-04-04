@@ -7,36 +7,49 @@ import {
   Clock,
   DollarSign,
 } from 'lucide-react';
-import { vendors, urgentVendors, monthlySpendData, categorySpendData } from '@/lib/mockData';
+import {
+  vendors,
+  urgentVendors,
+  monthlySpendData,
+  categorySpendData,
+  totalIdentifiedSavings,
+  totalCapturedSavings,
+  overpayingCount,
+  totalVendorCount,
+} from '@/lib/mockData';
 import SpendCharts from './SpendCharts';
 
-const statCards = [
-  { title: 'Total Vendors', value: '35', icon: Building2, color: 'text-slate-300', border: 'border-t-slate-600' },
-  { title: 'Overpaying', value: '18', sub: 'vendors', icon: TrendingDown, color: 'text-red-400', border: 'border-t-red-500/50' },
-  { title: 'Urgent Renewals', value: '6', sub: 'next 60 days', icon: Clock, color: 'text-amber-400', border: 'border-t-amber-500/50' },
-  { title: 'Savings Captured', value: '$89,400', sub: 'this year', icon: DollarSign, color: 'text-emerald-400', border: 'border-t-emerald-500/50' },
-];
-
 export default function DashboardClient() {
+  const urgentIn28 = urgentVendors.filter(v => v.daysToRenewal <= 28);
+
+  const statCards = [
+    { title: 'Total Vendors', value: String(totalVendorCount), icon: Building2, color: 'text-slate-300', border: 'border-t-slate-600' },
+    { title: 'Overpaying', value: String(overpayingCount), sub: 'vendors', icon: TrendingDown, color: 'text-red-400', border: 'border-t-red-500/50' },
+    { title: 'Urgent Renewals', value: String(urgentVendors.length), sub: 'next 60 days', icon: Clock, color: 'text-amber-400', border: 'border-t-amber-500/50' },
+    { title: 'Savings Captured', value: `$${totalCapturedSavings.toLocaleString()}`, sub: 'this year', icon: DollarSign, color: 'text-emerald-400', border: 'border-t-emerald-500/50' },
+  ];
+
   return (
     <div>
       {/* Urgent Alert Banner */}
+      {urgentIn28.length > 0 && (
       <div className="mb-6 flex items-center gap-3 rounded-xl border border-amber-700/50 bg-amber-950/30 px-4 py-3 text-sm animate-fade-in">
         <span className="flex h-2 w-2 rounded-full bg-amber-400 animate-pulse" />
-        <span className="text-amber-200 font-medium">3 contracts auto-renew within 28 days</span>
+        <span className="text-amber-200 font-medium">{urgentIn28.length} contract{urgentIn28.length !== 1 ? 's' : ''} auto-renew within 28 days</span>
         <span className="text-amber-400/70 mx-1">·</span>
         <span className="text-amber-400/80">Act now to negotiate better terms before the window closes.</span>
         <a href="/vendors" className="ml-auto text-amber-400 hover:text-amber-300 font-medium flex items-center gap-1 whitespace-nowrap">
           View Renewals <ArrowRight className="w-3.5 h-3.5" />
         </a>
       </div>
+      )}
 
       {/* Page Header */}
       <div className="mb-8 flex items-start justify-between animate-fade-in-up">
         <div>
           <p className="text-slate-500 text-xs font-medium uppercase tracking-widest mb-1">Dashboard</p>
           <h1 className="text-3xl font-bold text-white tracking-tight">Meridian Agency</h1>
-          <p className="text-emerald-400 mt-1 font-medium">$347,200 in savings identified and waiting</p>
+          <p className="text-emerald-400 mt-1 font-medium">${totalIdentifiedSavings.toLocaleString()} in savings identified and waiting</p>
         </div>
         <div className="flex items-center gap-2 text-xs text-slate-500">
           <div className="h-1.5 w-1.5 rounded-full bg-emerald-500 animate-pulse" />
@@ -53,16 +66,16 @@ export default function DashboardClient() {
           <div>
             <p className="text-emerald-400/80 text-sm font-medium uppercase tracking-widest mb-3">Total Savings Identified</p>
             <div className="text-6xl font-bold text-white tracking-tight animate-count-up">
-              $347,200<span className="text-emerald-400 text-2xl font-medium">/yr</span>
+              ${totalIdentifiedSavings.toLocaleString()}<span className="text-emerald-400 text-2xl font-medium">/yr</span>
             </div>
-            <p className="text-slate-400 text-sm mt-2">Across 35 vendors · Based on 2,400+ SaaS contract benchmarks</p>
+            <p className="text-slate-400 text-sm mt-2">Across {totalVendorCount} vendors · Based on 2,400+ SaaS contract benchmarks</p>
           </div>
 
           <div className="flex flex-col sm:flex-row lg:flex-col gap-4 lg:min-w-[200px]">
             {[
-              { label: 'Captured so far', value: '$89,400', color: 'text-emerald-400' },
-              { label: 'Negotiations active', value: '4', color: 'text-blue-400' },
-              { label: 'Potential ROI', value: '17×', color: 'text-purple-400' },
+              { label: 'Captured so far', value: `$${totalCapturedSavings.toLocaleString()}`, color: 'text-emerald-400' },
+              { label: 'Negotiations active', value: String(vendors.filter(v => v.status === 'negotiating').length), color: 'text-blue-400' },
+              { label: 'Potential ROI', value: totalCapturedSavings > 0 ? `${Math.round(totalCapturedSavings / 5000)}×` : '—', color: 'text-purple-400' },
             ].map((stat, i) => (
               <div key={i} className="flex items-center justify-between lg:flex-col lg:items-start gap-1 rounded-xl bg-white/5 px-4 py-3 backdrop-blur-sm">
                 <span className="text-slate-400 text-xs">{stat.label}</span>
@@ -142,7 +155,7 @@ export default function DashboardClient() {
             <p className="text-slate-500 text-xs mt-0.5">Sorted by overpayment opportunity</p>
           </div>
           <a href="/vendors" className="text-xs text-emerald-400 hover:text-emerald-300 flex items-center gap-1 font-medium">
-            View all 35 vendors <ArrowRight className="w-3 h-3" />
+            View all {totalVendorCount} vendors <ArrowRight className="w-3 h-3" />
           </a>
         </div>
         <div className="overflow-x-auto">
