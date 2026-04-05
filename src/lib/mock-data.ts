@@ -865,3 +865,211 @@ export const generateMockTransactions = () => {
 };
 
 export const mockTransactions = generateMockTransactions();
+
+// Mock contract clauses for vendors with contracts on file
+export type ContractClause = {
+  section: string;
+  text: string;
+};
+
+export type MockContract = {
+  vendor_id: string;
+  effective_date: string;
+  term_months: number;
+  clauses: ContractClause[];
+};
+
+export const mockContracts: MockContract[] = [
+  {
+    vendor_id: 'vendor-1',
+    effective_date: '2025-04-15',
+    term_months: 12,
+    clauses: [
+      { section: 'Term & Renewal', text: 'This Agreement shall automatically renew for successive twelve (12) month periods unless either party provides written notice of non-renewal at least sixty (60) calendar days prior to the end of the then-current term. Failure to provide timely notice shall constitute acceptance of renewal at the then-current pricing.' },
+      { section: 'Pricing', text: 'Subscription fees for each renewal term shall be subject to an annual increase of seven percent (7%) over the prior term\'s fees, unless otherwise agreed in writing by both parties. The Customer acknowledges that pricing adjustments reflect market conditions and service enhancements.' },
+      { section: 'Seat Commitment', text: 'Customer commits to a minimum of two hundred twenty (220) seats. Seats may be added at any time at the then-current per-seat rate. Seat reductions below the committed minimum are not permitted during the term. Unused seats are non-refundable and non-transferable.' },
+      { section: 'Data & Termination', text: 'Upon termination, Customer data shall be available for export for thirty (30) days. After this period, all Customer data will be permanently deleted. Data exports exceeding 50GB are subject to a processing fee of $0.15 per GB.' },
+      { section: 'Early Termination', text: 'Customer may terminate this Agreement prior to the end of the current term by paying an early termination fee equal to seventy-five percent (75%) of the remaining balance for the then-current term.' },
+      { section: 'Governing Law', text: 'This Agreement shall be governed by the laws of the State of California. Any disputes arising hereunder shall be resolved exclusively through binding arbitration administered by JAMS in San Francisco, California.' },
+    ],
+  },
+  {
+    vendor_id: 'vendor-33',
+    effective_date: '2025-05-20',
+    term_months: 12,
+    clauses: [
+      { section: 'Term & Renewal', text: 'This Agreement shall automatically renew for successive twelve (12) month periods unless written notice of non-renewal is delivered at least ninety (90) calendar days before the end of the current term.' },
+      { section: 'Credit Commitment', text: 'Customer commits to purchasing a minimum of $156,000 in annual Snowflake credits. Unused credits expire at the end of the term and do not roll over. Credits consumed beyond the committed amount shall be invoiced at two hundred percent (200%) of the standard per-credit rate.' },
+      { section: 'Pricing Adjustments', text: 'Snowflake reserves the right to adjust credit pricing at renewal by up to ten percent (10%) based on market conditions, with thirty (30) days advance written notice.' },
+      { section: 'Data Storage', text: 'Data storage is billed separately from compute credits at the then-current rate. Storage fees are not included in the credit commitment and are invoiced monthly in arrears. Time Travel and Fail-safe storage incur additional charges.' },
+      { section: 'Early Termination', text: 'Early termination requires payment of one hundred percent (100%) of remaining committed credits for the current term. No partial refunds will be issued for unused credits upon termination.' },
+    ],
+  },
+  {
+    vendor_id: 'vendor-30',
+    effective_date: '2025-05-05',
+    term_months: 12,
+    clauses: [
+      { section: 'Term & Renewal', text: 'The subscription term shall renew automatically for additional twelve (12) month periods. Non-renewal notice must be provided no fewer than sixty (60) days before term expiration.' },
+      { section: 'Host-Based Pricing', text: 'Customer is billed based on the number of monitored hosts. The committed host count is two hundred twenty (220). Additional hosts discovered and monitored automatically shall be billed at the on-demand rate of one hundred fifty percent (150%) of the committed per-host rate.' },
+      { section: 'Annual Escalation', text: 'Pricing shall increase by five percent (5%) upon each renewal term. Customer may negotiate alternative pricing no later than ninety (90) days before renewal.' },
+      { section: 'Log Ingestion', text: 'Log ingestion beyond the included 10GB/day allocation is billed at $0.10 per ingested GB per day. Custom metrics exceeding 100 metrics per host are billed at $0.05 per metric per host per month.' },
+      { section: 'Data Retention', text: 'Default metric retention is fifteen (15) months. Extended retention is available at additional cost. Upon termination, historical data is retained for thirty (30) days before permanent deletion.' },
+    ],
+  },
+  {
+    vendor_id: 'vendor-16',
+    effective_date: '2025-04-28',
+    term_months: 12,
+    clauses: [
+      { section: 'Term & Renewal', text: 'This Agreement auto-renews for twelve (12) month terms. Written non-renewal notice must be submitted at least forty-five (45) days before the renewal date. Notice submitted via email is not considered valid; notice must be submitted through the Zendesk Subscription Portal.' },
+      { section: 'Pricing', text: 'Per-agent fees are locked for the initial term. Upon renewal, per-agent pricing shall increase by the greater of (a) four percent (4%) or (b) the change in the Consumer Price Index (CPI) for the prior twelve months.' },
+      { section: 'Agent Commitment', text: 'Customer commits to a minimum of fifty (50) agent seats. Agent count may not be reduced below the committed minimum during the current term. Light agents are not counted toward the minimum but are limited to one hundred (100) total.' },
+      { section: 'Early Termination', text: 'Termination prior to term expiration requires payment of the full remaining contract value for the current term. No partial refunds or credits shall be applied.' },
+      { section: 'Support Add-ons', text: 'Premium Support ($5,000/month) is required for access to 24/7 phone support and a dedicated account manager. Premium Support auto-renews independently of the main subscription.' },
+    ],
+  },
+  {
+    vendor_id: 'vendor-5',
+    effective_date: '2025-11-01',
+    term_months: 36,
+    clauses: [
+      { section: 'Term & Renewal', text: 'This Enterprise Agreement has a term of thirty-six (36) months and shall renew for successive twelve (12) month periods unless either party provides sixty (60) days written notice of non-renewal.' },
+      { section: 'Pricing', text: 'Per-user pricing is fixed for the initial thirty-six (36) month term. Renewal pricing will reflect Microsoft\'s then-current published enterprise rates, which may differ from the initial term rates.' },
+      { section: 'License Compliance', text: 'Customer agrees to permit Microsoft to audit license usage upon thirty (30) days written notice, no more than once per year. Non-compliant usage discovered during audit shall be invoiced retroactively at standard (non-discounted) rates plus a fifteen percent (15%) administrative fee.' },
+      { section: 'Data Portability', text: 'Upon termination, Customer may export data through standard Microsoft tools at no additional charge for ninety (90) days. Extended data access is available at Microsoft\'s then-current storage rates.' },
+    ],
+  },
+  {
+    vendor_id: 'vendor-20',
+    effective_date: '2025-05-12',
+    term_months: 12,
+    clauses: [
+      { section: 'Term & Renewal', text: 'This Agreement auto-renews for successive twelve (12) month terms. Non-renewal notice must be delivered in writing no fewer than thirty (30) calendar days before term expiration.' },
+      { section: 'Module Pricing', text: 'Customer subscribes to the following modules: HR Cloud, Payroll, Benefits Administration, and IT Management. Each module is priced separately and cannot be removed mid-term. Module pricing increases by six percent (6%) at each renewal.' },
+      { section: 'Employee Count', text: 'Billing is based on active employee headcount, assessed monthly. Reductions in headcount do not reduce the monthly minimum, which is set at two hundred (200) employees for the term.' },
+      { section: 'Data Export', text: 'Upon termination, Customer may request a data export in CSV format. Export requests must be submitted within fifteen (15) days of termination. Exports of payroll history and tax records incur a processing fee of $2,500. Exports not requested within the 15-day window are permanently deleted.' },
+      { section: 'Implementation', text: 'Implementation services are billed separately at $15,000 and are non-refundable regardless of termination. Any customization work performed is the intellectual property of Rippling.' },
+    ],
+  },
+  {
+    vendor_id: 'vendor-10',
+    effective_date: '2025-05-30',
+    term_months: 12,
+    clauses: [
+      { section: 'Term & Renewal', text: 'This Enterprise Agreement shall automatically renew for twelve (12) month terms unless either party provides written notice of non-renewal at least thirty (30) days before the end of the current term.' },
+      { section: 'Seat Commitment', text: 'Customer commits to two hundred twenty (220) GitHub Enterprise seats. Additional seats may be provisioned at any time and are billed pro-rata for the remainder of the term. Seat reductions take effect at the next renewal period only.' },
+      { section: 'Pricing', text: 'Per-seat pricing is fixed for the current term. Renewal pricing may increase by up to eight percent (8%) annually. GitHub reserves the right to modify pricing for add-on services (Copilot, Advanced Security, Actions minutes) with sixty (60) days notice.' },
+      { section: 'Actions & Storage', text: 'GitHub Actions includes 50,000 minutes/month and 50GB storage. Overage charges: Actions at $0.008/minute, Storage at $0.25/GB/month. Overages are invoiced monthly and not subject to the annual commitment discount.' },
+      { section: 'Data & IP', text: 'All code repositories remain Customer\'s intellectual property. Upon termination, Customer has ninety (90) days to clone all repositories. After this period, private repositories are archived and accessible for an additional $500/month.' },
+    ],
+  },
+  {
+    vendor_id: 'vendor-15',
+    effective_date: '2026-02-28',
+    term_months: 12,
+    clauses: [
+      { section: 'Term & Renewal', text: 'This Agreement shall auto-renew for twelve (12) month terms. Customer must provide non-renewal notice no later than sixty (60) days before term expiration. Notice must be submitted through the Intercom billing portal; email or verbal notice is not accepted.' },
+      { section: 'Pricing', text: 'Per-seat pricing shall increase by eight percent (8%) upon each renewal. The "Resolution" add-on is billed separately based on resolved conversations at $0.99 per resolution, invoiced monthly in arrears with no volume cap.' },
+      { section: 'Seat & Contact Limits', text: 'Customer commits to a minimum of twenty (20) agent seats. Monthly Active People (contacts) are limited to 25,000. Overages are billed at $0.025 per additional contact per month.' },
+      { section: 'Dispute Resolution', text: 'All disputes arising under this Agreement shall be resolved exclusively through binding arbitration under the rules of the American Arbitration Association in San Francisco, California. The prevailing party shall be entitled to recover reasonable attorneys\' fees.' },
+      { section: 'Feature Deprecation', text: 'Intercom reserves the right to deprecate features, APIs, or integrations with ninety (90) days notice. Deprecated features may be replaced with functionally equivalent alternatives at Intercom\'s sole discretion.' },
+    ],
+  },
+];
+
+// Feature overlap groups — tools with redundant functionality
+export type OverlapGroup = {
+  id: string;
+  name: string;
+  description: string;
+  vendor_ids: string[];
+  overlap_features: string[];
+  recommendation: {
+    keep: string;
+    cut: string[];
+    reason: string;
+  };
+  estimated_savings: number;
+};
+
+export const mockOverlapGroups: OverlapGroup[] = [
+  {
+    id: 'overlap-1',
+    name: 'Productivity Suite Overlap',
+    description: 'Three separate productivity suites with overlapping docs, sheets, and collaboration features.',
+    vendor_ids: ['vendor-5', 'vendor-6', 'vendor-7'],
+    overlap_features: ['Document editing', 'Spreadsheets', 'Real-time collaboration', 'Cloud storage', 'Team wikis'],
+    recommendation: {
+      keep: 'Microsoft 365',
+      cut: ['Google Workspace', 'Notion'],
+      reason: 'Microsoft 365 covers docs, sheets, storage, and Teams. Consolidating eliminates $46,200/yr in redundant licensing while maintaining full feature coverage for 220 employees.',
+    },
+    estimated_savings: 46200,
+  },
+  {
+    id: 'overlap-2',
+    name: 'Support Platform Overlap',
+    description: 'Running two full-featured support platforms simultaneously with duplicate ticketing and chat.',
+    vendor_ids: ['vendor-15', 'vendor-16'],
+    overlap_features: ['Help desk ticketing', 'Live chat', 'Knowledge base', 'Customer portal', 'Reporting & analytics'],
+    recommendation: {
+      keep: 'Zendesk',
+      cut: ['Intercom'],
+      reason: 'Zendesk is the primary ticketing system. Intercom\'s chat features overlap significantly. Migrating chat to Zendesk messaging saves $42,000/yr.',
+    },
+    estimated_savings: 42000,
+  },
+  {
+    id: 'overlap-3',
+    name: 'HR & Payroll Overlap',
+    description: 'Two HR platforms both handling payroll, benefits, and employee management for the same headcount.',
+    vendor_ids: ['vendor-19', 'vendor-20'],
+    overlap_features: ['Payroll processing', 'Benefits administration', 'Employee onboarding', 'Time tracking', 'Compliance'],
+    recommendation: {
+      keep: 'Rippling',
+      cut: ['Gusto'],
+      reason: 'Rippling covers HR, payroll, benefits, and IT management in one platform. Consolidating from Gusto saves $39,600/yr with broader functionality.',
+    },
+    estimated_savings: 39600,
+  },
+  {
+    id: 'overlap-4',
+    name: 'Communication Tool Sprawl',
+    description: 'Three tools with overlapping messaging, video, and async communication features.',
+    vendor_ids: ['vendor-3', 'vendor-4', 'vendor-25'],
+    overlap_features: ['Video calls', 'Screen sharing', 'Instant messaging', 'Async video messages', 'Channels/groups'],
+    recommendation: {
+      keep: 'Slack',
+      cut: ['Loom'],
+      reason: 'Slack covers messaging and has native huddles/clips. Zoom is needed for external meetings. Loom\'s async video overlaps with Slack clips — cutting it saves $14,400/yr.',
+    },
+    estimated_savings: 14400,
+  },
+  {
+    id: 'overlap-5',
+    name: 'Analytics Overlap',
+    description: 'Two analytics platforms tracking similar user events and product metrics.',
+    vendor_ids: ['vendor-28', 'vendor-29'],
+    overlap_features: ['Event tracking', 'Funnel analysis', 'User segmentation', 'Retention analysis', 'A/B test reporting'],
+    recommendation: {
+      keep: 'Segment',
+      cut: ['Mixpanel'],
+      reason: 'Segment handles data collection and can pipe to any downstream tool. Consolidating product analytics into Segment\'s built-in reporting saves $24,000/yr.',
+    },
+    estimated_savings: 24000,
+  },
+  {
+    id: 'overlap-6',
+    name: 'E-Signature Overlap',
+    description: 'Two document signing platforms serving the same legal and sales workflows.',
+    vendor_ids: ['vendor-23', 'vendor-24'],
+    overlap_features: ['Electronic signatures', 'Document templates', 'Audit trails', 'Workflow automation', 'CRM integrations'],
+    recommendation: {
+      keep: 'DocuSign',
+      cut: ['PandaDoc'],
+      reason: 'DocuSign is the industry standard with deeper integrations. Consolidating saves $12,600/yr while maintaining compliance and audit capabilities.',
+    },
+    estimated_savings: 12600,
+  },
+];

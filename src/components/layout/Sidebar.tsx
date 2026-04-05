@@ -6,6 +6,8 @@ import {
   LayoutDashboard,
   Building2,
   TrendingUp,
+  FileText,
+  Layers,
   Settings,
   Zap,
   LogOut,
@@ -15,12 +17,17 @@ import {
 const navItems = [
   { label: 'Dashboard', href: '/dashboard', icon: LayoutDashboard },
   { label: 'Vendors', href: '/vendors', icon: Building2 },
+  { label: 'Contracts', href: '/contracts', icon: FileText },
+  { label: 'Insights', href: '/insights', icon: Layers },
   { label: 'Savings', href: '/savings', icon: TrendingUp },
   { label: 'Settings', href: '/settings', icon: Settings },
 ];
 
+import { useAuth } from '@/contexts/AuthContext';
+
 export default function Sidebar({ open, onClose }: { open?: boolean; onClose?: () => void }) {
   const pathname = usePathname();
+  const { user, logout } = useAuth();
 
   const isActive = (href: string) => pathname?.startsWith(href);
 
@@ -78,13 +85,15 @@ export default function Sidebar({ open, onClose }: { open?: boolean; onClose?: (
         <div className="px-3 pb-3">
           <div className="flex items-center gap-3 px-3 py-3 rounded-xl bg-slate-800/40 ring-1 ring-white/5">
             <div className="w-8 h-8 rounded-full bg-gradient-to-br from-emerald-500 to-emerald-700 flex items-center justify-center text-white text-xs font-bold flex-shrink-0">
-              MA
+              {user?.initials ?? 'MA'}
             </div>
             <div className="flex-1 min-w-0">
-              <p className="text-white text-xs font-medium truncate">Meridian Agency</p>
-              <p className="text-slate-500 text-[10px] truncate">admin@meridian.co</p>
+              <p className="text-white text-xs font-medium truncate">{user?.name ?? 'Meridian Agency'}</p>
+              <p className="text-slate-500 text-[10px] truncate">{user?.email ?? 'admin@meridian.co'}</p>
             </div>
-            <LogOut className="w-3.5 h-3.5 text-slate-600 hover:text-slate-400 cursor-pointer flex-shrink-0" />
+            <button onClick={logout} title="Sign out">
+              <LogOut className="w-3.5 h-3.5 text-slate-600 hover:text-slate-400 cursor-pointer flex-shrink-0" />
+            </button>
           </div>
           <p className="text-[10px] text-slate-600 text-center pt-2 pb-1">Powered by Claude AI</p>
         </div>
